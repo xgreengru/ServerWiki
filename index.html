@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EaglerCraft 1.12.2 Server Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --minecraft-green: #5D8C3E;
+            --minecraft-dark-green: #3D6B2E;
+            --minecraft-brown: #8B6914;
+            --minecraft-dark: #1a1a1a;
+            --minecraft-gray: #2d2d2d;
+            --minecraft-light-gray: #4a4a4a;
+            --text-light: #e0e0e0;
+            --text-dark: #333;
+            --accent-gold: #FFD700;
+            --accent-red: #c0392b;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: var(--text-light);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+            border-bottom: 3px solid var(--minecraft-green);
+        }
+
+        .logo {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 18px;
+            color: var(--minecraft-green);
+            text-shadow: 2px 2px 0px rgba(93, 140, 62, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--minecraft-green);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 80px 50px;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23222" width="100" height="100"/><rect fill="%23333" x="0" y="0" width="20" height="20"/><rect fill="%23333" x="40" y="40" width="20" height="20"/><rect fill="%23333" x="80" y="20" width="20" height="20"/></svg>');
+            background-size: cover;
+            border-bottom: 4px solid var(--minecraft-green);
+        }
+
+        .hero h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 42px;
+            color: var(--minecraft-green);
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: var(--minecraft-green);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(93, 140, 62, 0.4);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        /* Quick Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: rgba(45, 45, 45, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--minecraft-light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--minecraft-green);
+            box-shadow: 0 10px 30px rgba(93, 140, 62, 0.2);
+        }
+
+        .stat-number {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 32px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 28px;
+            color: var(--minecraft-green);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        /* Plugin Cards Grid */
+        .plugins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .plugin-card {
+            background: rgba(35, 35, 35, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .plugin-card:hover {
+            border-color: var(--minecraft-green);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(93, 140, 62, 0.25);
+        }
+
+        .plugin-header {
+            background: linear-gradient(135deg, var(--minecraft-dark-green), var(--minecraft-green));
+            padding: 25px;
+            position: relative;
+        }
+
+        .plugin-name {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 16px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .plugin-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            opacity: 0.95;
+        }
+
+        .version-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .author-tag {
+            font-style: italic;
+        }
+
+        .plugin-body {
+            padding: 25px;
+        }
+
+        .plugin-description {
+            font-size: 15px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .usage-section {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .usage-title {
+            font-weight: bold;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .command-list {
+            list-style: none;
+        }
+
+        .command-list li {
+            padding: 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .command-list li:last-child {
+            border-bottom: none;
+        }
+
+        .cmd-symbol {
+            color: var(--minecraft-green);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Category Sections */
+        .category-section {
+            margin-bottom: 70px;
+        }
+
+        .category-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 24px;
+            color: var(--accent-gold);
+            margin-bottom: 30px;
+            padding-left: 20px;
+            border-left: 5px solid var(--accent-gold);
+        }
+
+        /* Feature Boxes */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-box {
+            background: rgba(45, 45, 45, 0.7);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--minecraft-light-gray);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h3 {
+            color: var(--minecraft-green);
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .feature-box p {
+            font-size: 14px;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: rgba(35, 35, 35, 0.9);
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 50px;
+            border: 2px solid var(--minecraft-light-gray);
+        }
+
+        .toc h3 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 18px;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .toc-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            list-style: none;
+        }
+
+        .toc-list a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 10px 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: block;
+            font-size: 14px;
+        }
+
+        .toc-list a:hover {
+            background: var(--minecraft-green);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0,0,0,0.8);
+            padding: 40px 50px;
+            text-align: center;
+            border-top: 3px solid var(--minecraft-green);
+            margin-top: 60px;
+        }
+
+        .footer p {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        .footer-logo {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--minecraft-green);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .plugins-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--minecraft-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--minecraft-green);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--minecraft-dark-green);
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Highlight effect for important info */
+        .highlight {
+            background: linear-gradient(120deg, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0.2) 100%);
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .note-box {
+            background: rgba(93, 140, 62, 0.15);
+            border: 1px dashed var(--minecraft-green);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">⛏️ EaglerCraft Wiki</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#plugins">Plugins</a></li>
+            <li><a href="#economy">Economy</a></li>
+            <li><a href="#teleportation">Teleportation</a></li>
+            <li><a href="#pvp">PvP & Combat</a></li>
+            <li><a href="#utilities">Utilities</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>⚔️ EaglerCraft Server Wiki ⚔️</h1>
+        <p>Welcome to the official documentation for our EaglerCraft 1.12.2 Minecraft Server! Learn about all the features, commands, and systems available to enhance your gameplay experience.</p>
+        <div class="version-badge">🎮 Version 1.12.2 | 17 Plugins Installed</div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">17</div>
+                <div class="stat-label">Total Plugins</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Economy Plugins</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Teleportation</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Combat Systems</div>
+            </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc" id="overview">
+            <h3>📋 Quick Navigation - All Plugins</h3>
+            <ul class="toc-list">
+                <li><a href="#bountyseekers">💰 BountySeekers</a></li>
+                <li><a href="#essentials">📦 EssentialsX</a></li>
+                <li><a href="#loginsystem">🔐 LoginSystem</a></li>
+                <li><a href="#mobmoney">💵 MobMoney</a></li>
+                <li><a href="#placeholderapi">🔧 PlaceholderAPI</a></li>
+                <li><a href="#silkspawners">🥚 SilkSpawners</a></li>
+                <li><a href="#simplecombatlog">⚔️ SimpleCombatLog</a></li>
+                <li><a href="#simpletpa">🚀 SimpleTpa</a></li>
+                <li><a href="#tradepro">🤝 TradePro</a></li>
+                <li><a href="#viabackwards">↩️ ViaBackwards</a></li>
+                <li><a href="#viarewind">⏪ ViaRewind</a></li>
+                <li><a href="#viaversion">↪️ ViaVersion</a></li>
+                <li><a href="#lagassist">⚡ LagAssist</a></li>
+                <li><a href="#randomteleport">🎲 RandomTeleport</a></li>
+                <li><a href="#vault">🏦 Vault</a></li>
+                <li><a href="#zhomes">🏠 zHomes</a></li>
+            </ul>
+        </div>
+
+        <!-- ECONOMY SECTION -->
+        <div class="category-section" id="economy">
+            <h2 class="category-title">💰 Economy & Rewards System</h2>
+            
+            <div class="plugins-grid">
+
+                <!-- BountySeekers -->
+                <div class="plugin-card" id="bountyseekers">
+                    <div class="plugin-header">
+                        <div class="plugin-name">💰 BountySeekers</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v2.0.0</span>
+                            <span class="author-tag">by MrKelpy</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            This plugin allows players to place, raise, and claim bounties on other players' heads, with an item-reward based system. Hunt down wanted players for rewards!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 How to Use</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>/bounty set [player] [amount]</strong> - Place a bounty on a player</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/bounty raise [player] [amount]</strong> - Increase existing bounty</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/bounty claim</strong> - Claim bounty after killing target</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/bounty check [player]</strong> - View player's current bounty</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/bounty top</strong> - View highest bounties</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/bounty remove [player]</strong> - Remove your bounty</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            💡 <strong>Tip:</strong> Kill a player with an active bounty to automatically claim the reward money!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MobMoney -->
+                <div class="plugin-card" id="mobmoney">
+                    <div class="plugin-header">
+                        <div class="plugin-name">💵 MobMoney</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v2.1</span>
+                            <span class="author-tag">by BohdanStepantsov</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            Reward players with money for killing mobs! Compatible with versions 1.8 – 1.21. Supports multiple languages (RU/EN/UK). Earn passive income while grinding!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 How to Use</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>/mobmoney</strong> - View plugin status</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/mobmoney reload</strong> - Reload config (Admin)</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/mobmoney toggle</strong> - Toggle notifications on/off</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/mobmoney stats</strong> - View your kill earnings</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            🎯 <strong>Note:</strong> Money is automatically added when you kill mobs. Different mobs give different amounts based on difficulty!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vault -->
+                <div class="plugin-card" id="vault">
+                    <div class="plugin-header">
+                        <div class="plugin-name">🏦 Vault</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v1.6</span>
+                            <span class="author-tag">Economy Provider</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            Internal Economy provider like Vault 2.0. No external Vault.jar dependency needed. Manages permissions, chat, and economy across all plugins.
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 Information</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>Economy API</strong> - Provides economy system</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>Permission API</strong> - Manages user permissions</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>Chat API</strong> - Handles chat formatting</li>
+                                <li><span class="cmd-symbol">▸</span> Works behind-the-scenes for other plugins</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            🔧 <strong>Info:</strong> This is a core dependency plugin. Players don't interact directly, but it powers the entire economy system.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PlaceholderAPI -->
+                <div class="plugin-card" id="placeholderapi">
+                    <div class="plugin-header">
+                        <div class="plugin-name">🔧 PlaceholderAPI</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v2.12.2</span>
+                            <span class="author-tag">by HelpChat</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            An awesome placeholder provider! Enables advanced placeholders for use in chat formats, scoreboards, and other plugins. Essential for customization.
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 Common Placeholders</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>%player_name%</strong> - Player's name</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>%player_balance%</strong> - Player's money</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>%player_health%</strong> - Current health</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>%server_online%</strong> - Online players count</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/papi parse me %placeholder%</strong> - Test placeholders</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/papi list</strong> - View all available placeholders</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TradePro -->
+                <div class="plugin-card" id="tradepro">
+                    <div class="plugin-header">
+                        <div class="plugin-name">🤝 TradePro</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v2.3</span>
+                            <span class="author-tag">by JakeTheMan</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            Secure trading system allowing players to safely trade items and money with each other through a GUI interface. Prevents scamming!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 How to Use</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>/trade [player]</strong> - Send trade request</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/trade accept</strong> - Accept incoming request</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/trade deny</strong> - Decline trade request</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/trade toggle</strong> - Toggle trade requests on/off</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            ✅ <strong>Secure:</strong> Both players must confirm before items/money are exchanged. Right-click items to add them to the trade window!
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ESSENTIALS SECTION -->
+        <div class="category-section" id="utilities">
+            <h2 class="category-title">📦 Essentials & Core Features</h2>
+            
+            <div class="plugins-grid">
+
+                <!-- EssentialsX -->
+                <div class="plugin-card" id="essentials">
+                    <div class="plugin-header">
+                        <div class="plugin-name">📦 EssentialsX</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v2.21.2</span>
+                            <span class="author-tag">by Zenexer & Team</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            The ultimate essential, core set of commands for Bukkit servers. Provides teleportation, home management, economy, moderation tools, and much more!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 Key Commands</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>/spawn</strong> - Teleport to spawn point</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/sethome [name]</strong> - Set a home location</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/home [name]</strong> - Teleport to home</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/delhome [name]</strong> - Delete a home</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/warp [name]</strong> - Teleport to warp</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/tpa [player]</strong> - Request teleport</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/tpahere [player]</strong> - Request player to you</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/mail read/send</strong> - Check/send mail</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/balance /bal</strong> - Check your money</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/pay [player] [amount]</strong> - Send money</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/kit [name]</strong> - Claim starter kits</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/msg [player]</strong> - Private message</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/afk</strong> - Mark yourself as AFK</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/back</strong> - Return to previous location</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LoginSystem -->
+                <div class="plugin-card" id="loginsystem">
+                    <div class="plugin-header">
+                        <div class="plugin-name">🔐 LoginSystem</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v2</span>
+                            <span class="author-tag">by BartuAbiHD</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            Advanced authentication plugin with multi-database support. Protects your account with secure password authentication. Required for EaglerCraft security!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 Authentication Commands</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>/register [password] [confirm]</strong> - Register new account</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/login [password]</strong> - Login to your account</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/changepassword [old] [new]</strong> - Change password</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/logout</strong> - Logout securely</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/autologin</strong> - Toggle auto-login feature</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            🔒 <strong>Security:</strong> You MUST register on first join! Your account is protected by password. Never share your password.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LagAssist -->
+                <div class="plugin-card" id="lagassist">
+                    <div class="plugin-header">
+                        <div class="plugin-name">⚡ LagAssist</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v2.32.5</span>
+                            <span class="author-tag">by Stefatorus</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            Advanced anti-lag solution that allows server owners find and remove lag using multiple advanced and efficient methods. Keeps the server running smoothly!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 Player Commands</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>/lagassist</strong> - Check server TPS/status</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/lagassist entity</strong> - Show entity counts</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/lagassist chunk</strong> - View loaded chunks</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/lagassist ram</strong> - Check memory usage</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            📊 <strong>Performance:</strong> Automatically optimizes server performance. Use these commands if you experience lag!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SilkSpawners -->
+                <div class="plugin-card" id="silkspawners">
+                    <div class="plugin-header">
+                        <div class="plugin-name">🥚 SilkSpawners v2</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v2.3.2</span>
+                            <span class="author-tag">Spigot Resource</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            Allows players to mine spawners with Silk Touch enchantment and collect them as items. Also enables changing spawner types using spawn eggs!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 How to Use</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>Mine with Silk Touch</strong> - Break spawner to get item</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>Right-click with Egg</strong> - Change spawner type</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/silkspawners help</strong> - View all commands</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/silkspawners give [type]</strong> - Get spawner (Admin)</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            ⛏️ <strong>Requirement:</strong> You need a pickaxe with <span class="highlight">Silk Touch enchantment</span> to mine spawners successfully!
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TELEPORTATION SECTION -->
+        <div class="category-section" id="teleportation">
+            <h2 class="category-title">🚀 Teleportation & Homes</h2>
+            
+            <div class="plugins-grid">
+
+                <!-- SimpleTpa -->
+                <div class="plugin-card" id="simpletpa">
+                    <div class="plugin-header">
+                        <div class="plugin-name">🚀 SimpleTpa</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v8</span>
+                            <span class="author-tag">by MuleMuleDupe</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            A simple TPA plugin which sends requests to other players for teleportation. Lightweight and easy-to-use teleport system!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 How to Use</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>/tpa [player]</strong> - Send teleport request TO them</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/tpahere [player]</strong> - Request them to come TO you</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/tpaccept</strong> - Accept teleport request</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/tpdeny</strong> - Deny teleport request</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/tpacancel</strong> - Cancel your outgoing request</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/tpatoggle</strong> - Block all TPA requests</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            ⏱️ <strong>Note:</strong> Requests expire after 120 seconds. Type /tpaccept quickly when you receive a request!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- zHomes -->
+                <div class="plugin-card" id="zhomes">
+                    <div class="plugin-header">
+                        <div class="plugin-name">🏠 zHomes</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v2.2.3</span>
+                            <span class="author-tag">by yLeoft</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            A powerful home management plugin for Spigot/Paper servers. Set multiple homes, organize them, and teleport instantly to saved locations!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 Home Management</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>/sethome [name]</strong> - Create a new home</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/home [name]</strong> - Teleport to home</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/homes</strong> - List all your homes</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/delhome [name]</strong> - Delete a home</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/homeinfo [name]</strong> - View home details</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/home limit</strong> - Check max homes allowed</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            🏠 <strong>Tips:</strong> Name your homes descriptively like "base", "farm", "mine". Default limit may increase with ranks/donations!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RandomTeleport -->
+                <div class="plugin-card" id="randomteleport">
+                    <div class="plugin-header">
+                        <div class="plugin-name">🎲 RandomTeleport</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v2.2</span>
+                            <span class="author-tag">by Tema_Rakov</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            Teleport to random locations in the wild! Perfect for finding fresh land to build, explore, or start new adventures far from spawn.
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 How to Use</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>/rtp</strong> - Teleport to random location</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/wild</strong> - Alternative command (if enabled)</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/randomteleport</strong> - Full command name</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            🌍 <strong>Info:</strong> Cooldown applies between uses (usually 5-30 mins). You'll be teleported to a safe location in the wilderness!
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PVP SECTION -->
+        <div class="category-section" id="pvp">
+            <h2 class="category-title">⚔️ PvP & Combat Systems</h2>
+            
+            <div class="plugins-grid">
+
+                <!-- SimpleCombatLog -->
+                <div class="plugin-card" id="simplecombatlog">
+                    <div class="plugin-header">
+                        <div class="plugin-name">⚔️ SimpleCombatLog</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v1.3</span>
+                            <span class="author-tag">Anti-Combat Log</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            Prevents players from logging out during combat to avoid death. Combat tag system ensures fair PvP battles without cowards escaping!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 How It Works</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>Combat Tag Timer:</strong> 15-30 seconds after hit</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>No logout during combat</strong> - You'll die if you try!</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>No /tpa during combat</strong> - Can't escape!</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>No commands allowed</strong> - Fight or die!</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/combatlog status</strong> - Check if tagged</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            ⚠️ <strong>Warning:</strong> If you disconnect during combat, your character stays online and can be killed! Don't rage-quit mid-fight!
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- VERSION COMPATIBILITY SECTION -->
+        <div class="category-section" style="margin-bottom: 70px;">
+            <h2 class="category-title">🔄 Version Compatibility (Via*)</h2>
+            
+            <div class="plugins-grid">
+
+                <!-- ViaVersion -->
+                <div class="plugin-card" id="viaversion">
+                    <div class="plugin-header">
+                        <div class="plugin-name">↪️ ViaVersion</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v5.4.1</span>
+                            <span class="author-tag">by _MylesC & Team</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            Allows the connection of newer clients to older server versions. Lets players on newer Minecraft versions join this 1.12.2 server seamlessly!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 Supported Versions</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>Server:</strong> 1.12.2 (Base)</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>Clients Supported:</strong> 1.12.x → 1.20.x+</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>/viaversion</strong> - Check version info</li>
+                                <li><span class="cmd-symbol">▸</span> Works automatically - no setup needed!</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            🎮 <strong>Play on any version!</strong> Join from MC 1.12 up to latest version. Protocol translation happens automatically.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ViaBackwards -->
+                <div class="plugin-card" id="viabackwards">
+                    <div class="plugin-header">
+                        <div class="plugin-name">↩️ ViaBackwards</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v5.4.1</span>
+                            <span class="author-tag">by Matsv & Team</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            Allows the connection of older clients to newer server versions. Complements ViaVersion for full compatibility coverage.
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 Compatibility Info</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>Addon for ViaVersion</strong> - Requires ViaVersion</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>Older client support</strong> - Expands range</li>
+                                <li><span class="cmd-symbol">▸</span> <strong>Automatic operation</strong> - No config needed</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ViaRewind -->
+                <div class="plugin-card" id="viarewind">
+                    <div class="plugin-header">
+                        <div class="plugin-name">⏪ ViaRewind</div>
+                        <div class="plugin-meta">
+                            <span class="version-tag">v4.0.8</span>
+                            <span class="author-tag">by FlorianMichael</span>
+                        </div>
+                    </div>
+                    <div class="plugin-body">
+                        <p class="plugin-description">
+                            ViaVersion addon to allow 1.8.x and 1.7.x clients on newer server versions. Maximum backwards compatibility for legacy clients!
+                        </p>
+                        <div class="usage-section">
+                            <div class="usage-title">📖 Legacy Support</div>
+                            <ul class="command-list">
+                                <li><span class="cmd-symbol">▸</span> <strong>Supports 1.7.x - 1.8.x clients</strong></li>
+                                <li><span class="cmd-symbol">▸</span> <strong>ViaVersion addon</strong> - Must have ViaVersion</li>
+                                <li><span class="cmd-symbol">▸</span> Perfect for old MC launcher users</li>
+                            </ul>
+                        </div>
+                        <div class="note-box">
+                            🕹️ <strong>Retro Gaming:</strong> Players with very old Minecraft versions (1.7-1.8) can still connect thanks to this addon!
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- FEATURE HIGHLIGHTS -->
+        <div class="category-section">
+            <h2 class="category-title">✨ Key Features Summary</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">💰</div>
+                    <h3>Full Economy System</h3>
+                    <p>Complete monetary system with bounties, mob killing rewards, trading, payments, and balance management powered by Vault.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Secure Authentication</h3>
+                    <p>Password-based login system protects every account. Register on first join and keep your progress safe.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Advanced Teleportation</h3>
+                    <p>Multiple teleport options: TPA requests, home system, warps, random teleports, and essentials teleport commands.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">⚔️</div>
+                    <h3>Fair PvP Combat</h3>
+                    <p>Combat logging prevention ensures honorable battles. Bounties add excitement to PvP encounters.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Cross-Version Support</h3>
+                    <p>Join from Minecraft 1.7.x all the way to latest versions. Via* plugins handle protocol translation seamlessly.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">🛒</div>
+                    <h3>Safe Trading</h3>
+                    <p>TradePro GUI system lets players exchange items and money securely without risk of scams.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">🥚</div>
+                    <h3>Spawner Collection</h3>
+                    <p>Mine spawners with Silk Touch enchantment. Build custom mob farms with any mob type you want.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Optimized Performance</h3>
+                    <p>LagAssist keeps the server running smoothly with automatic optimization and monitoring tools.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK START GUIDE -->
+        <div class="category-section">
+            <h2 class="category-title">🎯 Quick Start Guide for New Players</h2>
+            
+            <div style="background: rgba(35, 35, 35, 0.9); padding: 40px; border-radius: 15px; border: 2px solid var(--minecraft-green);">
+                <h3 style="color: var(--accent-gold); margin-bottom: 25px; font-size: 22px;">📝 First Steps When You Join:</h3>
+                
+                <ol style="font-size: 16px; line-height: 2.2; padding-left: 25px;">
+                    <li><strong style="color: var(--minecraft-green);">🔐 Register Your Account:</strong> Type <code style="background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 4px;">/register [password] [password]</code> to secure your account</li>
+                    
+                    <li><strong style="color: var(--minecraft-green);">🔑 Login Each Time:</strong> Type <code style="background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 4px;">/login [password]</code> when you reconnect</li>
+                    
+                    <li><strong style="color: var(--minecraft-green);">🎲 Find a Building Spot:</strong> Use <code style="background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 4px;">/rtp</code> to teleport to random wilderness location</li>
+                    
+                    <li><strong style="color: var(--minecraft-green);">🏠 Set Your First Home:</strong> After building, type <code style="background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 4px;">/sethome base</code> to save location</li>
+                    
+                    <li><strong style="color: var(--minecraft-green);">💰 Start Earning Money:</strong> Kill mobs for automatic rewards (MobMoney), or hunt players with bounties!</li>
+                    
+                    <li><strong style="color: var(--minecraft-green);">📦 Get Starter Kit:</strong> Type <code style="background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 4px;">/kit starter</code> (if available) for basic supplies</li>
+                    
+                    <li><strong style="color: var(--minecraft-green);">🤝 Trade With Others:</strong> Use <code style="background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 4px;">/trade [player]</code> for safe item exchanges</li>
+                    
+                    <li><strong style="color: var(--minecraft-green);">⚔️ Check Bounties:</strong> Type <code style="background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 4px;">/bounty top</strong> to see who has prices on their head!</li>
+                </ol>
+
+                <div style="margin-top: 30px; padding: 20px; background: rgba(93, 140, 62, 0.15); border-left: 4px solid var(--accent-gold); border-radius: 8px;">
+                    <strong style="color: var(--accent-gold); font-size: 18px;">💡 Pro Tips:</strong>
+                    <ul style="margin-top: 12px; line-height: 1.9; padding-left: 20px;">
+                        <li>Use <code style="background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 3px;">/afk</code> when stepping away so others know you're not ignoring them</li>
+                        <li>Check <code style="background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 3px;">/bal</code> regularly to track your earnings</li>
+                        <li>Set multiple homes: <code style="background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 3px;">/sethome farm</code>, <code style="background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 3px;">/sethome mine</code>, etc.</li>
+                        <li>Don't log out during PvP combat or you'll die!</li>
+                        <li>Use Silk Touch pickaxe to collect spawners for farms</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">⛏️ EaglerCraft 1.12.2 Wiki</div>
+        <p>Official Documentation for the EaglerCraft Minecraft Server</p>
+        <p style="margin-top: 10px;">Powered by 17 Amazing Plugins | Built for the Community ❤️</p>
+        <p style="margin-top: 20px; font-size: 12px; opacity: 0.5;">© 2024 EaglerCraft Server | Last Updated: 2024</p>
+    </footer>
+
+</body>
+</html>
